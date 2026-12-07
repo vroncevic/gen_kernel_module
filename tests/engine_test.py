@@ -15,7 +15,7 @@ from unittest.mock import Mock, patch
 from ats_utilities.base.setup.factory import BaseBundleFactory
 from ats_utilities.base.setup.options import BaseBundleOptions
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 from gen_kernel_module.engine import GenKernelModule
 from gen_kernel_module.setup.bundle import GenKernelModuleBundle
@@ -240,14 +240,14 @@ class TestGenKernelModule(unittest.TestCase):
 
     def test_cli_bundle_factory_validation_error(self) -> None:
         from gen_kernel_module.infrastructure.cli.setup.factory import CLIBundleFactory
-        from ats_utilities.exceptions import ATSValueError
+        from ats_utilities.exceptions.ats_value_error import ATSValueError
         with self.assertRaises(ATSValueError):
             CLIBundleFactory.create_bundle(None)
 
     def test_cli_bundle_factory_type_error(self) -> None:
         from gen_kernel_module.infrastructure.cli.setup.factory import CLIBundleFactory
         from gen_kernel_module.infrastructure.cli.setup.options import CLIBundleOptions
-        from ats_utilities.exceptions import ATSTypeError
+        from ats_utilities.exceptions.ats_type_error import ATSTypeError
         from unittest.mock import MagicMock
         opts = CLIBundleOptions(
             service="not a service",

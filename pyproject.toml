@@ -1,3 +1,56 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "gen_kernel_module"
+version = "1.4.3"
+description = "Generating kernel module project"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "Unix",
+    "Linux",
+    "Development",
+    "Kernel",
+    "LKM",
+    "Driver",
+    "generator",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/gen_kernel_module/"
+Repository = "https://github.com/vroncevic/gen_kernel_module"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["gen_kernel_module*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+gen_kernel_module = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+gen_kernel_module = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

@@ -15,7 +15,7 @@ other information that should be provided before the tool is installed.
    :target: https://github.com/vroncevic/gen_kernel_module/actions/workflows/gen_kernel_module_python_checker.yml
 
 .. |gen_kernel_module python package| image:: https://github.com/vroncevic/gen_kernel_module/actions/workflows/gen_kernel_module_package_checker.yml/badge.svg
-   :target: https://github.com/vroncevic/gen_kernel_module/actions/workflows/gen_kernel_module_package.yml
+   :target: https://github.com/vroncevic/gen_kernel_module/actions/workflows/gen_kernel_module_package_checker.yml
 
 .. |gen_kernel_module interface checker| image:: https://github.com/vroncevic/gen_kernel_module/actions/workflows/gen_kernel_module_interface_checker.yml/badge.svg
    :target: https://github.com/vroncevic/gen_kernel_module/actions/workflows/gen_kernel_module_interface_checker.yml
@@ -62,10 +62,8 @@ To install **gen_kernel_module** type the following
     cd gen_kernel_module-x.y.z/
     # python3
     wget https://bootstrap.pypa.io/get-pip.py
-    python3 get-pip.py 
-    python3 -m pip install --upgrade setuptools
-    python3 -m pip install --upgrade pip
-    python3 -m pip install --upgrade build
+    python3 get-pip.py
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
     python3 -m build --no-isolation --wheel
     pip3 install ./dist/gen_kernel_module-*-py3-none-any.whl
@@ -206,7 +204,7 @@ More documentation and info at
 📄 Copyright and licence
 ---------------------------
 
-Copyright (C) 2025 - 2026 by `vroncevic.github.io/gen_kernel_module <https://vroncevic.github.io/gen_kernel_module>`_
+Copyright (C) 2025 - 2027 by `vroncevic.github.io/gen_kernel_module <https://vroncevic.github.io/gen_kernel_module>`_
 
 **gen_kernel_module** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

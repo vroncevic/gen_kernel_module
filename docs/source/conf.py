@@ -4,7 +4,7 @@
 Module
     conf.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_kernel_modeule is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,10 +27,10 @@ from sys import path
 path.insert(0, abspath('../../'))
 
 project: str = 'gen_kernel_modeule'
-project_copyright: str = '2026, Vladimir Roncevic <elektron.ronca@gmail.com>'
+project_copyright: str = '2027, Vladimir Roncevic <elektron.ronca@gmail.com>'
 author: str = 'Vladimir Roncevic <elektron.ronca@gmail.com>'
-version: str = '1.4.2'
-release: str = 'https://github.com/electux/gen_kernel_modeule/releases'
+version: str = '1.4.3'
+release: str = '1.4.3'
 extensions: list[str] = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode']
 templates_path: list[str] = ['_templates']
 source_suffix: str = '.rst'
