@@ -5,13 +5,10 @@ on:
     branches: [ master, main ]
     paths:
       - 'gen_kernel_module/**/*.py'
-      - 'setup.py'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'gen_kernel_module/**/*.py'
-      - 'setup.py'
-
 permissions:
   contents: read
 

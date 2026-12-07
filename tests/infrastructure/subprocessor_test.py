@@ -28,6 +28,12 @@ class DummyContext:
         self.logger = DummyLogger()
 
 
+class DummyBundle:
+
+    def __init__(self) -> None:
+        self.context_bundle = DummyContext()
+
+
 class DummyGenerator(IGeneratorManager):
 
     def get_context(self) -> DummyContext:
@@ -39,8 +45,8 @@ class DummyGenerator(IGeneratorManager):
     def is_initialized(self) -> bool:
         return True
 
-    def get_bundle(self) -> object:
-        return None
+    def get_bundle(self) -> DummyBundle:
+        return DummyBundle()
 
     def update_bundle(self, bundle: object) -> None:
         pass

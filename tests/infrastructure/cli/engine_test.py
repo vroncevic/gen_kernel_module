@@ -12,8 +12,9 @@ from __future__ import annotations
 import unittest
 from unittest.mock import Mock
 
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.option.imanager import IOptionManager
+from ats_utilities.option.strategy.iparser_strategy import IParserStrategy
 
 from gen_kernel_module.infrastructure.cli.engine import CLI
 from gen_kernel_module.infrastructure.cli.setup.bundle import CLIBundle
@@ -42,7 +43,8 @@ class DummyCommandExecutor:
 
 def create_mock_parser() -> Mock:
     mock_parser = Mock(spec=IOptionManager)
-    mock_parser.parse_command.return_value = ("gen", {})
+    mock_parser.strategy = Mock(spec=IParserStrategy)
+    mock_parser.strategy.parse_command.return_value = ("gen", {})
 
     return mock_parser
 
@@ -72,7 +74,7 @@ class TestCLI(unittest.TestCase):
     def test_cli_run_command_not_found(self) -> None:
         dummy_service = DummyService()
         mock_parser = create_mock_parser()
-        mock_parser.parse_command.return_value = ("unknown", {})
+        mock_parser.strategy.parse_command.return_value = ("unknown", {})
         
         bundle = CLIBundle(
             service=dummy_service,
@@ -88,7 +90,7 @@ class TestCLI(unittest.TestCase):
     def test_cli_run_exception(self) -> None:
         dummy_service = DummyService()
         mock_parser = create_mock_parser()
-        mock_parser.parse_command.side_effect = ATSValueError('Unexpected runtime error')
+        mock_parser.strategy.parse_command.side_effect = ATSValueError('Unexpected runtime error')
         
         bundle = CLIBundle(
             service=dummy_service,
